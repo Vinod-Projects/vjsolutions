@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VJ Solutions design directions</title>
+<meta name="claude:search" content="Three visual directions for the VJ Solutions homepage, shown one after another so they can be compared. Each has its own colours, lettering, logo idea and illustration: a painted shop street, a transit-style route line, and a phone conversation. Also known as a style tile, moodboard or homepage mock-up comparison.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Figtree:wght@400;600;800&family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#17171a,#f3f3f1);--soft:light-dark(#55555c,#b9b9bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+.top{padding-block:28px 8px}.top h1{font-size:32px;line-height:1.1;font-weight:800}.top p{margin-top:8px;max-width:66ch;color:var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.note{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end;padding-block:40px 20px}
+.note h2{font-size:26px;line-height:1.15;font-weight:800}.note p{max-width:62ch;margin-top:6px;color:var(--soft)}
+.sw{display:flex}.sw i{width:48px;height:48px;border:1px solid #8885}
+/* shared mock skeleton */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:21px;white-space:nowrap}.logo svg{width:38px;height:38px;flex:none}
+.links{display:flex;gap:24px}.links span{white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero h3{font-size:clamp(34px,5vw,52px);line-height:1.06}.hero p.lead{font-size:17px;max-width:52ch;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three h4{margin:0 0 6px;font-size:22px;line-height:1.2}
+@media(max-width:860px){.links{display:none}}
+@media(max-width:640px){.three{grid-template-columns:minmax(0,1fr);gap:24px}.btn{flex:1 1 100%}}
+/* A */
+.a{background:#0c7c83;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:500;font-size:17px;line-height:1.45}
+.a h3,.a h4,.a .logo{font-weight:800}
+.a .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:20px 32px}
+.a .lead{margin:0!important}.a .btns{margin-top:18px}
+.a .btn{border-radius:10px;background:#ffc93c;color:#2b1a10}.a .btn+.btn{background:#fff}
+.a .street{display:block;width:100%;height:clamp(270px,36vw,440px)}
+.a .sv{background:#ffc93c;color:#2b1a10;padding-block:36px 40px}
+/* B */
+.b{background:#fff;color:#111;font-family:Figtree,system-ui,sans-serif}
+.b h3,.b h4,.b .logo{font-weight:800}.b h3{letter-spacing:-.02em;max-width:17ch}
+.b .hero{padding-block:24px 8px}.b .btn{background:#0a4fe0;color:#fff;border-radius:99px}.b .btn+.btn{background:none;color:#111;box-shadow:inset 0 0 0 2px #111}
+.b svg.route{display:block;width:100%;height:auto;margin-top:12px}.b .tall{display:none!important}
+.b .sv{background:#0a4fe0;color:#fff;padding-block:40px}
+@media(max-width:700px){.b .wide{display:none!important}.b .tall{display:block!important}}
+/* C */
+.c{background:#f6b8c6;color:#34102a;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.c h3,.c h4,.c .logo{font-family:"Young Serif",Georgia,serif;font-weight:400}
+.c .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 56px;align-items:center;padding-top:16px}
+.c .txt{padding-bottom:48px}
+.c .btn{background:#34102a;color:#fff;border-radius:4px}.c .btn+.btn{background:none;color:#34102a;box-shadow:inset 0 0 0 2px #34102a}
+.ph{width:min(350px,100%);margin-inline:auto;background:#34102a;border-radius:40px 40px 0 0;padding:12px 12px 0;box-shadow:inset 2px 2px 0 #7a4468}
+.scr{background:#fff7f2;border-radius:29px 29px 0 0;overflow:hidden;padding-bottom:22px;font-size:15px;line-height:1.4}
+.bar{background:#d8412f;color:#fff;padding:16px 18px;font-weight:600;font-size:16px}
+.m{margin:12px 14px 0;padding:10px 13px;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:0 1px 0 #34102a2b;max-width:84%}
+.m.me{margin-left:auto;background:#fcd9df;border-radius:16px 4px 16px 16px}
+.ex{text-align:center;font-size:13px;color:#6d4560;padding-top:12px}
+.c .sv{background:#34102a;color:#fff;padding-block:40px}
+@media(max-width:760px){.a .hero,.c .hero{grid-template-columns:minmax(0,1fr)}.c .txt{padding-bottom:8px}}
+.end{padding-block:40px 56px}.end h2{font-size:26px;font-weight:800;line-height:1.15}.end p{max-width:66ch;margin-top:8px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top in"><h1>Three directions for your homepage</h1>
+<p>The services and contact details stay the same in each. Compare the feeling, colours, lettering and logo. Draft wording, and menu items are not linked yet.</p>
+<nav class="jump" aria-label="Directions"><a href="#shopfront">A: Shopfront</a><a href="#route">B: Clear route</a><a href="#conversation">C: Conversation</a></nav></header>
+<main>
+<section id="shopfront"><div class="note in"><div><h2>A: Shopfront</h2><p>Friendly and local, inspired by painted shop signs. Speaks most directly to shop and clinic owners, and feels the least corporate.</p></div><div class="sw" aria-hidden="true"><i style="background:#0c7c83"></i><i style="background:#ffc93c"></i><i style="background:#e8483f"></i><i style="background:#fff"></i></div></div>
+<div class="a"><div class="in"><div class="nav"><a class="logo" href="#shopfront"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 6h34v12a5.700 5.700 0 0 1-11.300 0 5.700 5.700 0 0 1-11.400 0A5.700 5.700 0 0 1 3 18z" fill="#ffc93c"/><path d="M14.300 6h11.400v12a5.700 5.700 0 0 1-11.400 0z" fill="#e8483f"/><path d="M7 26h26v10H7z" fill="#fff"/></svg>VJ Solutions</a><div class="links"><span>Websites &amp; Software</span><span>Digital Marketing</span><span>Consulting</span><span>About</span></div></div>
+<div class="hero"><h3>Your shop is open. Help people find it online.</h3><div><p class="lead">We build websites and software, run digital marketing and give straightforward advice to small businesses.</p><div class="btns"><a class="btn" href="https://wa.me/919177344009">WhatsApp us</a><a class="btn" href="tel:+919177344009">+91 91773 44009</a></div></div></div></div>
+<svg class="street" id="street" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A street with a bakery, a tailor and a clinic"></svg>
+<div class="sv"><div class="in three" data-sv></div></div></div></section>
+
+<section id="route"><div class="note in"><div><h2>B: Clear route</h2><p>Clean and organised, inspired by metro maps. Your process becomes the picture, so clients see what happens next. The easiest fit for both India and abroad.</p></div><div class="sw" aria-hidden="true"><i style="background:#fff"></i><i style="background:#0a4fe0"></i><i style="background:#e6261f"></i><i style="background:#111"></i></div></div>
+<div class="b"><div class="in"><div class="nav"><a class="logo" href="#route"><svg viewBox="0 0 40 40" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8l11 22L26 8" stroke="#0a4fe0"/><path d="M35 8v17q0 8-8 8" stroke="#e6261f"/></svg>VJ Solutions</a><div class="links"><span>Websites &amp; Software</span><span>Digital Marketing</span><span>Consulting</span><span>About</span></div></div>
+<div class="hero"><h3>From first call to finished website, with no guesswork</h3><p class="lead">Websites, software, marketing and advice for small businesses. You know each step before it starts.</p><div class="btns"><a class="btn" href="https://wa.me/919177344009">WhatsApp us</a><a class="btn" href="tel:+919177344009">+91 91773 44009</a></div></div>
+<svg class="route wide" id="rw" viewBox="0 0 1200 330" role="img" aria-label="Route: free first call, plan, design, build, launch"></svg><svg class="route tall" id="rt" viewBox="0 0 340 450" role="img" aria-label="Route: free first call, plan, design, build, launch"></svg></div>
+<div class="sv"><div class="in three" data-sv></div></div></div></section>
+
+<section id="conversation"><div class="note in"><div><h2>C: Conversation</h2><p>Warm and personal, with a boutique studio feel. Puts messaging you at the centre of the page, which suits your WhatsApp goal best.</p></div><div class="sw" aria-hidden="true"><i style="background:#f6b8c6"></i><i style="background:#34102a"></i><i style="background:#d8412f"></i><i style="background:#fff7f2"></i></div></div>
+<div class="c"><div class="in"><div class="nav"><a class="logo" href="#conversation"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 4h32v25H19L9 37v-8H4z" fill="#d8412f"/><path d="M10 11l5.500 12L21 11M28 11v8q0 4-4.500 4" fill="none" stroke="#fff" stroke-width="3.200"/></svg>VJ Solutions</a><div class="links"><span>Websites &amp; Software</span><span>Digital Marketing</span><span>Consulting</span><span>About</span></div></div>
+<div class="hero"><div class="txt"><h3>Tell us what your business needs. We’ll take it from there.</h3><p class="lead">A small team for websites, software, digital marketing and advice. Start with a message, in your own words.</p><div class="btns"><a class="btn" href="https://wa.me/919177344009">WhatsApp us</a><a class="btn" href="tel:+919177344009">+91 91773 44009</a></div></div>
+<div class="ph"><div class="scr"><div class="bar">VJ Solutions</div><p class="ex">Example conversation</p><p class="m me">Hi, I run a bakery. Customers keep asking if we have a website.</p><p class="m">Good time to make one! What should people be able to do on it?</p><p class="m me">See the cakes and order for birthdays</p><p class="m">Got it. Let’s talk it through on a free first call.</p></div></div></div></div>
+<div class="sv"><div class="in three" data-sv></div></div></div></section>
+</main>
+<footer class="end in"><h2>Which one feels like VJ Solutions?</h2><p>Reply with A, B or C. You can also mix them, such as “B with the colours of A”. The finished site will use vjsolutions.tech, +91 91773 44009 and connectvjsolutions@gmail.com.</p></footer>
+<script>{
+const sv=[['Websites & Software','A site or tool that does a real job: taking orders, bookings or enquiries.'],['Digital Marketing','Help the right people find you through search, social media and useful content.'],['Consulting','Talk through your options before you spend money on technology.']];
+document.querySelectorAll('[data-sv]').forEach(e=>e.innerHTML=sv.map(([h,p])=>`<div><h4>${h.replace('&','&amp;')}</h4><p>${p}</p></div>`).join(''));
+// A: street
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}"/>`;
+const shop=(x,w,top,wall,shade,sign,name,c1,goods)=>{const n=8,s=(w-20)/n;let o=R(x,top,w,400-top,wall)+R(x+w-16,top,16,400-top,shade)+R(x-6,top-12,w+12,14,shade);
+for(let i=0;i<3;i++){const wx=x+w*(.2+.3*i)-24;o+=R(wx,top+20,48,52,shade,3)+R(wx+5,top+25,38,47,'#bfe9e4')+`<path d="M${wx+5} ${top+72}V${top+50}L${wx+30} ${top+25}h13z" fill="#fff" opacity=".45"/>`}
+o+=R(x+14,178,w-28,46,sign,4)+`<text x="${x+w/2}" y="212" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="33" fill="#fff">${name}</text>`;
+o+=R(x+22,262,w-130,110,'#5b2d1c',3)+R(x+28,268,w-142,98,'#ffe9ad')+goods(x+28,366,w-142)+R(x+16,370,w-118,12,shade,2);
+o+=R(x+w-92,262,66,138,'#5b2d1c',3)+R(x+w-86,268,54,84,'#ffe9ad')+R(x+w-82,300,46,22,'#fff',3)+`<text x="${x+w-59}" y="316" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="15" fill="#c92f27">Open</text><circle cx="${x+w-39}" cy="364" r="3.500" fill="#ffc93c"/>`;
+o+=`<path d="M${x+10} 262h${w-20}v16h-${w-20}z" fill="#2b1a10" opacity=".22"/>`;
+for(let i=0;i<n;i++){const a=x+10+i*s;o+=`<path d="M${a} 230h${s}v28a${s/2} ${s/2} 0 0 1-${s} 0z" fill="${i%2?'#fff':c1}"/>`}return o+R(x+10,226,w-20,7,shade)};
+const cake=(x,y,w)=>[0,1,2].map(i=>{const c=x+w*(i+.5)/3;return R(c-21,y-30,42,30,['#e8483f','#b8642e','#f29bb0'][i],4)+`<path d="M${c-21} ${y-26}q0-12 10-12h22q10 0 10 12v5q-5 7-10.500 0-5 7-10.500 0-5 7-10.500 0-5 7-10.500 0z" fill="#fff"/><circle cx="${c}" cy="${y-42}" r="5" fill="#c92f27"/>`}).join('');
+const dress=(x,y,w)=>[0,1,2].map(i=>{const c=x+w*(i+.5)/3,f=['#0c7c83','#e8483f','#7b3f98'][i];return R(c-2,y-20,4,20,'#5b2d1c')+`<path d="M${c-13} ${y-80}q13 9 26 0l5 14-8 8 13 42h-46l13-42-8-8z" fill="${f}"/><path d="M${c+13} ${y-80}l5 14-8 8 13 42h-14l-5-50z" fill="#000" opacity=".16"/>`}).join('');
+const med=(x,y,w)=>R(x+w/2-32,y-76,64,64,'#fff',8)+R(x+w/2-8,y-68,16,48,'#0c7c83')+R(x+w/2-24,y-52,48,16,'#0c7c83')+[.1,.22,.78,.9].map((k,i)=>R(x+w*k-8,y-34,16,34,['#0c7c83','#f29bb0','#ffc93c','#0c7c83'][i],3)+R(x+w*k-5,y-41,10,8,'#fff',2)).join('');
+const tree=(x,k)=>R(x-5*k,290,10*k,112,'#5b2d1c')+`<g fill="#1f7a4d"><circle cx="${x}" cy="250" r="${48*k}"/><circle cx="${x-32*k}" cy="278" r="${34*k}"/><circle cx="${x+34*k}" cy="280" r="${32*k}"/></g><circle cx="${x-14*k}" cy="238" r="${28*k}" fill="#3a9a63"/>`;
+street.innerHTML=`<circle cx="985" cy="84" r="46" fill="#ffc93c"/><path d="M0 400V210h70v-50h90v40h80v-80h90v90h110v-60h120v50h120v-90h100v70h110v-50h90v90h100v-40h120v260z" fill="#2b959a"/>`+tree(80,1)+tree(1120,1)
++shop(150,290,92,'#f29bb0','#c96a84','#b8352d','Bakery','#e8483f',cake)+shop(446,308,66,'#fff1cf','#d9b979','#7b3f98','Tailor','#7b3f98',dress)+shop(760,290,104,'#f08a4b','#bd5c26','#0a5a60','Clinic','#0c7c83',med)
++R(0,400,1200,14,'#d7cdbd')+R(0,414,1200,26,'#4a3a3a')+[0,1,2,3,4,5,6,7].map(i=>R(30+i*155,425,70,4,'#fff')).join('');
+// B: route
+const st=[['Free first call','Tell us the problem'],['Plan','Scope, price and dates'],['Design','See it before it’s built'],['Build','Regular updates'],['Launch','Live, with support']];
+const dot=(x,y,e)=>`<circle cx="${x}" cy="${y}" r="${e?19:15}" fill="#fff" stroke="#111" stroke-width="7"/>`;
+const lab=(x,y,a,b,an)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Figtree,sans-serif" fill="#111"><tspan font-weight="800" font-size="22">${a}</tspan><tspan x="${x}" dy="23" font-size="17">${b}</tspan></text>`;
+const pw=[[100,230],[350,230],[600,110],[850,110],[1090,230]];
+rw.innerHTML=`<g fill="none" stroke-width="20" stroke-linejoin="round"><path d="M100 230H420L540 110H910L1030 230H1200" stroke="#0a4fe0"/><path d="M0 310H220L300 230" stroke="#e6261f" stroke-linecap="round"/></g>`+pw.map(([x,y],i)=>dot(x,y,i%4==0)+lab(x,i==0||i==1?y-60:i==4?y+50:y-60,...st[i],'middle')).join('');
+const pt=[[40,40],[40,130],[80,220],[80,310],[40,400]];
+rt.innerHTML=`<path d="M40 40V155L80 195V335L40 375V450" fill="none" stroke="#0a4fe0" stroke-width="18" stroke-linejoin="round"/>`+pt.map(([x,y],i)=>dot(x,y,i%4==0)+lab(x+36,y-3,...st[i],'start')).join('');
+}</script></body></html>
