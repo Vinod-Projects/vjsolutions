@@ -1,0 +1,41 @@
+# VJ Solutions website on the Hostinger VPS (Docker Manager project "vjsolutions").
+# "fetch" copies the public pages from GitHub's main branch into a volume,
+# "web" serves them with nginx, and Traefik adds HTTPS for the domain.
+# To publish changes: push to main, then redeploy this project.
+services:
+  fetch:
+    image: alpine/git:2.47.2
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        set -e;
+        rm -rf /tmp/src;
+        git clone --depth 1 --branch main https://github.com/Vinod-Projects/vjsolutions.git /tmp/src;
+        find /site -mindepth 1 -delete;
+        cd /tmp/src;
+        cp -a index.html websites-software.html digital-marketing.html consulting.html about.html robots.txt sitemap.xml css js assets /site/
+    volumes:
+      - site:/site
+    restart: "no"
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    volumes:
+      - site:/usr/share/nginx/html:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.vjsolutions.rule=Host(`vjsolutions.tech`) || Host(`www.vjsolutions.tech`)
+      - traefik.http.routers.vjsolutions.entrypoints=websecure
+      - traefik.http.routers.vjsolutions.tls.certresolver=letsencrypt
+      - traefik.http.routers.vjsolutions.middlewares=vjsolutions-www
+      - traefik.http.middlewares.vjsolutions-www.redirectregex.regex=^https://www\.vjsolutions\.tech/(.*)
+      - traefik.http.middlewares.vjsolutions-www.redirectregex.replacement=https://vjsolutions.tech/$${1}
+      - traefik.http.middlewares.vjsolutions-www.redirectregex.permanent=true
+      - traefik.http.services.vjsolutions.loadbalancer.server.port=80
+
+volumes:
+  site:
