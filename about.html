@@ -39,7 +39,7 @@
 </ol></div></section>
 <section class="band tint" id="enquiry-form"><div class="in pair"><div><h2>Tell us what you need</h2><p class="sub">Fill this in and choose how to send it. WhatsApp or your email app opens with the message written, and you press send.</p></div>
 <form id="enquiry" novalidate>
-<div><label for="name">Your name <small>(optional)</small></label><input id="name" name="name" autocomplete="name"></div>
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error" role="alert" hidden>Write your name, then send it.</p></div>
 <div><label for="business">Business name <small>(optional)</small></label><input id="business" name="business" autocomplete="organization"></div>
 <div class="full"><label for="topic">What is it about? <small>(optional)</small></label><select id="topic" name="topic"><option value="">Not sure yet</option><option>Websites &amp; Software</option><option>Digital Marketing</option><option>Consulting</option></select></div>
 <div class="full"><label for="need">What do you need?</label><textarea id="need" name="need" required aria-describedby="need-error"></textarea><p class="err" id="need-error" role="alert" hidden>Write a line about what you need, then send it.</p></div>

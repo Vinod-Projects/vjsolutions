@@ -29,8 +29,8 @@
         ['I’m not technical. Is that a problem?', 'Not at all. Explain the business side, and we’ll explain the technical side in everyday words.'],
         ['Do you work with clients outside India?', 'Yes. We work with businesses in India and abroad, by phone or WhatsApp.']
       ],
-      need: 'What do you need? Write it in your own words.', name: 'Your name? (optional)', biz: 'Business name? (optional)',
-      skip: 'Skip', send: 'Next', type: 'Type here', required: 'Please write a line about what you need.',
+      need: 'What do you need? Write it in your own words.', name: 'What’s your name?', biz: 'Business name? (optional)',
+      skip: 'Skip', send: 'Next', type: 'Type here', required: 'Please write a line about what you need.', nameRequired: 'Please write your name.',
       ready: 'Your message is ready. Choose how to send it: WhatsApp or your email app opens with the message written, and you press send.',
       viaWa: 'Send on WhatsApp', viaMail: 'Send by email', edit: 'Write it again',
       person: 'You can reach the team directly:', call: 'Call +91 91773 44009', mail: 'Email us'
@@ -58,8 +58,8 @@
         ['నాకు టెక్నికల్ విషయాలు తెలియవు. అది సమస్యా?', 'అస్సలు కాదు. మీ వ్యాపారం గురించి చెప్పండి, టెక్నికల్ విషయాలను మేము సాధారణ మాటల్లో వివరిస్తాము.'],
         ['భారతదేశం బయట ఉన్న క్లయింట్లతో పని చేస్తారా?', 'అవును. భారతదేశంలో మరియు విదేశాల్లోని వ్యాపారాలతో ఫోన్ లేదా WhatsApp ద్వారా పని చేస్తాము.']
       ],
-      need: 'మీకు ఏమి కావాలి? మీ మాటల్లో రాయండి.', name: 'మీ పేరు? (ఐచ్ఛికం)', biz: 'వ్యాపారం పేరు? (ఐచ్ఛికం)',
-      skip: 'దాటవేయండి', send: 'తర్వాత', type: 'ఇక్కడ రాయండి', required: 'దయచేసి మీకు ఏమి కావాలో ఒక లైన్ రాయండి.',
+      need: 'మీకు ఏమి కావాలి? మీ మాటల్లో రాయండి.', name: 'మీ పేరు ఏమిటి?', biz: 'వ్యాపారం పేరు? (ఐచ్ఛికం)',
+      skip: 'దాటవేయండి', send: 'తర్వాత', type: 'ఇక్కడ రాయండి', required: 'దయచేసి మీకు ఏమి కావాలో ఒక లైన్ రాయండి.', nameRequired: 'దయచేసి మీ పేరు రాయండి.',
       ready: 'మీ సందేశం సిద్ధంగా ఉంది. ఎలా పంపాలో ఎంచుకోండి: WhatsApp లేదా మీ ఈమెయిల్ యాప్ సందేశంతో తెరుచుకుంటుంది, మీరు పంపండి నొక్కండి.',
       viaWa: 'WhatsAppలో పంపండి', viaMail: 'ఈమెయిల్ ద్వారా పంపండి', edit: 'మళ్ళీ రాయండి',
       person: 'మా బృందాన్ని నేరుగా సంప్రదించవచ్చు:', call: 'కాల్ చేయండి +91 91773 44009', mail: 'ఈమెయిల్ పంపండి'
@@ -118,7 +118,7 @@
   const order = ['need', 'name', 'biz'];
   const next = () => {
     const i = order.indexOf(step.key);
-    if (i === 0) ask(t.name, 'name', true);
+    if (i === 0) ask(t.name, 'name', false);
     else if (i === 1) ask(t.biz, 'biz', true);
     else ready();
   };
@@ -150,7 +150,7 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = input.value.trim();
-    if (!v && !step.optional) { bot(t.required); input.focus(); return; }
+    if (!v && !step.optional) { bot(step.key === 'name' ? t.nameRequired : t.required); input.focus(); return; }
     data[step.key] = v; if (v) me(v); next();
   });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
