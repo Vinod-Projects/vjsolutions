@@ -5,6 +5,8 @@
   const PHONE = '919177344009', EMAIL = 'connectvjsolutions@gmail.com';
   const PAGES = { web: 'websites-software.html', marketing: 'digital-marketing.html', consulting: 'consulting.html' };
   const TOPIC = { web: 'Websites & Software', marketing: 'Digital Marketing', consulting: 'Consulting' };
+  // The page head adds "offer-over" once the free website design offer has ended.
+  const OFFER = !document.documentElement.classList.contains('offer-over');
   const T = {
     en: {
       open: 'Ask YUKI', title: 'Ask YUKI', close: 'Close chat', other: 'తెలుగు', otherLabel: 'Switch to Telugu',
@@ -23,7 +25,7 @@
       faqAsk: 'Choose a question:',
       faq: [
         ['How does it work?', 'Five steps: you reach us and tell us the problem, we discuss it step by step, you see the design before it’s built, we build it with regular updates, and we launch it with support.'],
-        ['How much does it cost?', 'It depends on what you need. A few pages of information is a much smaller job than an online shop. Tell us what you need and we’ll discuss it step by step.'],
+        ['How much does it cost?', 'It depends on what you need. A few pages of information is a much smaller job than an online shop. Tell us what you need and we’ll discuss it step by step.' + (OFFER ? ' Current offer: website designing is free of cost up to Dec 31st. Hosting charges apply.' : '')],
         ['I already have a website. Can you help?', 'Yes. Send us the address and tell us what bothers you about it. Sometimes a few changes are enough, and sometimes starting again makes more sense.'],
         ['Can you guarantee first place on Google?', 'No, and nobody honestly can, because Google decides the order. We can improve the things that help people and search engines understand your business.'],
         ['I’m not technical. Is that a problem?', 'Not at all. Explain the business side, and we’ll explain the technical side in everyday words.'],
@@ -52,7 +54,7 @@
       faqAsk: 'ఒక ప్రశ్నను ఎంచుకోండి:',
       faq: [
         ['ఇది ఎలా పని చేస్తుంది?', 'ఐదు దశలు: మీరు మమ్మల్ని సంప్రదించి సమస్య చెబుతారు, దశలవారీగా చర్చిస్తాము, నిర్మించే ముందు డిజైన్ చూపిస్తాము, క్రమం తప్పకుండా అప్‌డేట్‌లతో నిర్మిస్తాము, సపోర్ట్‌తో లాంచ్ చేస్తాము.'],
-        ['దీనికి ఎంత ఖర్చవుతుంది?', 'ఇది మీకు ఏమి కావాలో దానిపై ఆధారపడి ఉంటుంది. కొన్ని పేజీల సమాచార వెబ్‌సైట్ ఆన్‌లైన్ షాప్ కంటే చాలా చిన్న పని. మీకు ఏమి కావాలో చెప్పండి, దశలవారీగా చర్చిద్దాం.'],
+        ['దీనికి ఎంత ఖర్చవుతుంది?', 'ఇది మీకు ఏమి కావాలో దానిపై ఆధారపడి ఉంటుంది. కొన్ని పేజీల సమాచార వెబ్‌సైట్ ఆన్‌లైన్ షాప్ కంటే చాలా చిన్న పని. మీకు ఏమి కావాలో చెప్పండి, దశలవారీగా చర్చిద్దాం.' + (OFFER ? ' ప్రస్తుత ఆఫర్: డిసెంబర్ 31 వరకు వెబ్‌సైట్ డిజైనింగ్ ఉచితం. హోస్టింగ్ ఛార్జీలు వర్తిస్తాయి.' : '')],
         ['నాకు ఇప్పటికే వెబ్‌సైట్ ఉంది. మీరు సహాయం చేయగలరా?', 'అవును. దాని చిరునామా పంపి, మీకు ఏది నచ్చలేదో చెప్పండి. కొన్నిసార్లు కొన్ని మార్పులు సరిపోతాయి, కొన్నిసార్లు కొత్తగా మొదలుపెట్టడం మంచిది.'],
         ['Googleలో మొదటి స్థానానికి హామీ ఇస్తారా?', 'లేదు, నిజాయితీగా ఎవరూ ఇవ్వలేరు, ఎందుకంటే క్రమాన్ని Google నిర్ణయిస్తుంది. ప్రజలు మరియు సెర్చ్ ఇంజిన్‌లు మీ వ్యాపారాన్ని అర్థం చేసుకోవడానికి సహాయపడే విషయాలను మేము మెరుగుపరచగలము.'],
         ['నాకు టెక్నికల్ విషయాలు తెలియవు. అది సమస్యా?', 'అస్సలు కాదు. మీ వ్యాపారం గురించి చెప్పండి, టెక్నికల్ విషయాలను మేము సాధారణ మాటల్లో వివరిస్తాము.'],

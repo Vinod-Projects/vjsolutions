@@ -158,3 +158,4 @@ footer .fb a:hover{color:var(--pink)}
 .offer:hover .offer-run,.offer:focus-within .offer-run{animation-play-state:paused}
 @keyframes offer{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.offer-run{width:auto;animation:none}.offer p{flex:1;min-width:0;padding-inline:18px;white-space:normal;text-align:center}.offer p+p{display:none}}
+.offer-over .offer,.offer-over .offer-note{display:none}
