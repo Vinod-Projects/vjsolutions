@@ -149,3 +149,12 @@ footer{padding-bottom:84px}
 @media(max-width:560px){footer{padding-bottom:160px}}
 footer .fb a{font-weight:700;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:5px}
 footer .fb a:hover{color:var(--pink)}
+
+/* running offer banner */
+.offer{background:var(--red);color:#fff;overflow:hidden;font-weight:600}
+.offer-run{display:flex;width:max-content;animation:offer 28s linear infinite}
+.offer p{flex:none;min-width:100vw;padding:10px 64px 10px 0;white-space:nowrap}
+.offer a{display:inline-block;padding-block:4px;font-weight:700;text-underline-offset:4px}.offer a:focus-visible{outline-offset:-2px}
+.offer:hover .offer-run,.offer:focus-within .offer-run{animation-play-state:paused}
+@keyframes offer{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.offer-run{width:auto;animation:none}.offer p{flex:1;min-width:0;padding-inline:18px;white-space:normal;text-align:center}.offer p+p{display:none}}
