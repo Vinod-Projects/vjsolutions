@@ -13,7 +13,7 @@ services:
         git clone --depth 1 --branch main https://github.com/Vinod-Projects/vjsolutions.git /tmp/src;
         find /site -mindepth 1 -delete;
         cd /tmp/src;
-        cp -a index.html websites-software.html digital-marketing.html consulting.html about.html robots.txt sitemap.xml css js assets /site/
+        cp -a index.html websites-software.html digital-marketing.html consulting.html about.html privacy.html robots.txt sitemap.xml css js assets /site/
     volumes:
       - site:/site
     restart: "no"

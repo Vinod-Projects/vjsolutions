@@ -42,7 +42,7 @@
       bar = document.createElement('section');
       bar.className = 'cookie';
       bar.setAttribute('aria-label', 'Cookie choices');
-      bar.innerHTML = '<p>Can we use Google Analytics cookies to count visits and see which pages are useful?</p>' +
+      bar.innerHTML = '<p>Can we use Google Analytics cookies to count visits and see which pages are useful? <a href="privacy.html">Privacy policy</a></p>' +
         '<div><button type="button">Accept</button><button type="button">Decline</button></div>';
       const [yes, no] = bar.querySelectorAll('button');
       yes.onclick = () => choose(true);

@@ -169,3 +169,8 @@ footer .fb a:hover{color:var(--pink)}
 .cookie button:hover{background:var(--blue);color:#fff}
 .cookie-link{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:560px){.cookie{left:16px;bottom:160px;width:calc(100vw - 32px)}}
+
+/* privacy policy */
+.policy>*{max-width:68ch}.policy h2{font-size:28px;margin-top:40px}.policy h3{margin-top:24px}.policy p,.policy ul{margin-top:12px}
+.policy .date{color:#555}.policy ul{list-style:disc;padding-left:22px}.policy li+li{margin-top:6px}.policy a{color:var(--blue2);overflow-wrap:anywhere}
+.cookie a{color:var(--blue2)}
