@@ -161,3 +161,11 @@ footer .fb a:hover{color:var(--pink)}
 @keyframes offer-float{from{transform:translateY(-3px) rotate(-.25deg)}to{transform:translateY(4px) rotate(.25deg)}}
 @media(prefers-reduced-motion:reduce){.offer{padding-block:0;background:var(--red)}.offer-run{width:auto;animation:none}.offer p{padding-inline:18px;white-space:normal;text-align:center;clip-path:none;animation:none}}
 .offer-over .offer,.offer-over .offer-note{display:none}
+
+/* cookie choice */
+.cookie{position:fixed;left:20px;bottom:24px;z-index:7;width:min(400px,calc(100vw - 40px));padding:16px 18px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;font-size:16px;line-height:1.45}
+.cookie div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cookie button{min-height:44px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer}
+.cookie button:hover{background:var(--blue);color:#fff}
+.cookie-link{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.cookie{left:16px;bottom:160px;width:calc(100vw - 32px)}}
