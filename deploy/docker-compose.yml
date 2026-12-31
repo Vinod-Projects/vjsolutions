@@ -1,6 +1,9 @@
 # VJ Solutions website on the Hostinger VPS (Docker Manager project "vjsolutions").
 # "fetch" copies the public pages from GitHub's main branch into a volume,
 # "web" serves them with nginx, and Traefik adds HTTPS for the domain.
+# "visits" counts visitors and shows the count at /admin. It needs ADMIN_PASSWORD
+# (at least 10 characters) in the project's environment, never in this public file.
+# The count is kept in the "visits" volume: do not delete it.
 # To publish changes: push to main, then redeploy this project.
 services:
   fetch:
@@ -11,11 +14,13 @@ services:
         set -e;
         rm -rf /tmp/src;
         git clone --depth 1 --branch main https://github.com/Vinod-Projects/vjsolutions.git /tmp/src;
-        find /site -mindepth 1 -delete;
+        find /site /server -mindepth 1 -delete;
         cd /tmp/src;
-        cp -a index.html websites-software.html digital-marketing.html consulting.html about.html privacy.html robots.txt sitemap.xml css js assets /site/
+        cp -a index.html websites-software.html digital-marketing.html consulting.html about.html privacy.html robots.txt sitemap.xml css js assets /site/;
+        cp -a server/. /server/
     volumes:
       - site:/site
+      - server:/server
     restart: "no"
 
   web:
@@ -37,5 +42,31 @@ services:
       - traefik.http.middlewares.vjsolutions-www.redirectregex.permanent=true
       - traefik.http.services.vjsolutions.loadbalancer.server.port=80
 
+  visits:
+    image: node:24-alpine
+    restart: unless-stopped
+    init: true
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    command: node /server/visits.js
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      PORT: "3000"
+      BEHIND_PROXY: "1"
+      DATA_DIR: /data
+    volumes:
+      - server:/server:ro
+      - visits:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.vjsolutions-visits.rule=Host(`vjsolutions.tech`) && (Path(`/admin`) || PathPrefix(`/api/`))
+      - traefik.http.routers.vjsolutions-visits.priority=1000
+      - traefik.http.routers.vjsolutions-visits.entrypoints=websecure
+      - traefik.http.routers.vjsolutions-visits.tls.certresolver=letsencrypt
+      - traefik.http.services.vjsolutions-visits.loadbalancer.server.port=3000
+
 volumes:
+  server:
+  visits:
   site:

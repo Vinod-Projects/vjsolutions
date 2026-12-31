@@ -1,10 +1,25 @@
-// Google Analytics visitor counts. Nothing loads from Google and no cookie is
+// Our own visitor count (shown at /admin), then Google Analytics.
+// Declining cookies stops both. Nothing loads from Google and no cookie is
 // set until the visitor presses Accept; the choice can be changed in the footer.
 (() => {
   const ID = 'G-9GPQVH67FT', KEY = 'vj-analytics';
   const live = /(^|\.)vjsolutions\.tech$/.test(location.hostname);
   let saved = null, started = false, bar = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
+
+  // Our own count: a random ID that says nothing about the person. Skipped on
+  // devices that have signed in at /admin.
+  const count = () => {
+    if (!live || saved === 'no') return;
+    let visitor = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('');
+    try {
+      if (localStorage.getItem('vj-staff')) return;
+      visitor = localStorage.getItem('vj-visitor') || visitor;
+      localStorage.setItem('vj-visitor', visitor);
+    } catch (e) {}
+    const page = location.pathname.slice(1).replace(/\.html$/, '') || 'index';
+    fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page, visitor }), keepalive: true }).catch(() => {});
+  };
 
   const start = () => {
     window['ga-disable-' + ID] = false;
@@ -21,6 +36,7 @@
   };
 
   const stop = () => {
+    try { localStorage.removeItem('vj-visitor'); } catch (e) {}
     window['ga-disable-' + ID] = true;
     document.cookie.split(';').forEach(c => {
       const name = c.split('=')[0].trim();
@@ -60,6 +76,7 @@
     li.append(b); list.append(li);
   }
 
+  count();
   if (saved === 'yes') start();
   else if (saved !== 'no') ask(false);
 })();

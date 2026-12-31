@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visitors | VJ Solutions</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=6">
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="/"><svg viewBox="0 0 40 40" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8l11 22L26 8" stroke="#0a4fe0"/><path d="M35 8v17q0 8-8 8" stroke="#e6261f"/></svg>VJ Solutions</a>
+<button class="sign-out" id="logout" type="button" hidden>Sign out</button>
+</div></header>
+<main class="in band">
+<h1>Visitors</h1>
+<p class="err" id="err" role="alert" hidden></p>
+<form class="login" id="login" hidden>
+<div class="full"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"></div>
+<div class="full btns"><button class="btn" type="submit">Sign in</button></div>
+</form>
+<div id="board" hidden>
+<dl class="facts"><div><dt>Today</dt><dd id="today"></dd></div><div><dt>Last 7 days</dt><dd id="week"></dd></div><div><dt>Last 30 days</dt><dd id="month"></dd></div></dl>
+<table class="visits"><thead><tr><th scope="col">Day</th><th scope="col">Visitors</th><th scope="col">Page views</th></tr></thead><tbody id="days"></tbody></table>
+<p class="sub">A visitor is one browser on one phone or computer. Someone who comes back is counted once in each total. People who decline cookies, and devices that have signed in here, are not counted.</p>
+</div>
+</main>
+<script src="/js/admin.js"></script>
+</body></html>
